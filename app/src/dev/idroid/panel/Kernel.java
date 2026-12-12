@@ -51,6 +51,7 @@ final class Kernel {
         if (process != null && process.isAlive()) return State.RUNNING;
         ExitReport.finish();
         NetworkLink.start(c, home(c));
+        AndroidAppBridge.start(c, home(c));
         panelPort = savedPort(c);  // of a system an earlier app process booted
         if (panelAnswers()) return State.RUNNING;
         synchronized (bootLock) {
@@ -113,6 +114,12 @@ final class Kernel {
         if (override == null && port != PanelLink.PORT) {
             cmd.add("--panel-port");
             cmd.add(String.valueOf(port));
+        }
+        if (!extra.contains("--refresh")) {
+            // Cap Core Animation refresh at 60 Hz by default (avoids unnecessary 144 Hz load on
+            // mid-range GPUs like the Tecno Pova 7 5G's 2-core Mali-G615 MC2).
+            cmd.add("--refresh");
+            cmd.add("60");
         }
         cmd.addAll(extra);
         boolean requestsGpu = BootStats.requestsGpu(cmd);

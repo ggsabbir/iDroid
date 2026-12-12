@@ -22,3 +22,9 @@ cp guest/clipboard/Info.plist "$app/"
 xcrun -sdk iphoneos clang -arch arm64 -miphoneos-version-min=15.0 -O1 -Wall -fobjc-arc \
   -framework Foundation -framework UIKit guest/clipboard/main.m -o "$app/Clip"
 codesign -f -s - "$app"
+
+# Lightweight stub binary cloned by AndroidAppBridge for each synced Android app.
+xcrun -sdk iphoneos clang -arch arm64 -miphoneos-version-min=15.0 -O1 -Wall -fobjc-arc \
+  -framework Foundation -framework UIKit guest/android-bridge/main.m -o "$O/AndroidBridge"
+codesign -f -s - "$O/AndroidBridge"
+ls -l "$O/AndroidBridge"

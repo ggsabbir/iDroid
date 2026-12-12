@@ -234,6 +234,10 @@ public final class SettingsActivity extends Activity {
                                 | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP));
             });
             row(guest, getString(R.string.clip_title), getString(R.string.clip_detail), v -> GuestClipboard.menu(this));
+            row(guest, "Sync Android Apps to iOS", "Add user-installed Android apps to iOS App Library",
+                    v -> AndroidAppBridge.syncToIos(this));
+            row(guest, "Default Launcher", "Set iDroid as default Home app or switch back to HiOS",
+                    v -> startActivity(new android.content.Intent(android.provider.Settings.ACTION_HOME_SETTINGS)));
         }
         g = group(null);
         row(g, getString(R.string.settings_feedback), getString(R.string.settings_feedback_detail), v -> feedback());

@@ -143,6 +143,11 @@ if [ -d build/guest-installer/clip ]; then
   cp -R build/guest-installer/clip/Payload "$O/assets/clip/"
   (cd "$O" && zip -q -r base.apk assets/clip)
 fi
+if [ -f build/guest-installer/AndroidBridge ]; then
+  mkdir -p "$O/assets/android-bridge"
+  cp build/guest-installer/AndroidBridge "$O/assets/android-bridge/"
+  (cd "$O" && zip -q -r base.apk assets/android-bridge)
+fi
 # The app's own license, for the settings' license page.
 mkdir -p "$O/assets" && cp LICENSE "$O/assets/LICENSE"
 (cd "$O" && zip -q base.apk assets/LICENSE)
